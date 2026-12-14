@@ -77,6 +77,14 @@ static const Terminal9NativeHostV1 sa_host = {
 int main(int argc, char **argv)
 {
     gtk_init(&argc, &argv);
+    /* Self-owned: this window roots its own spawned-window chain; an
+       ancestor window's close-child-windows must not reach it or the
+       windows its pane spawns. */
+    {
+        char self_id[32];
+        snprintf(self_id, sizeof self_id, "%ld", (long)getpid());
+        g_setenv("TERM9_OWNER", self_id, TRUE);
+    }
     const char *target = NULL;
     for (int i = 1; i < argc; i++)
         if (argv[i][0] != '-') target = argv[i];
