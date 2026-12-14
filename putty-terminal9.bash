@@ -191,7 +191,11 @@ putty() {
           $(9private status 2>/dev/null) == *": on" ]]; then
         TERMINAL9_PANE_PRIVATE=1
     fi
-    TERMINAL9_WINDOW_PLUGIN=putty-terminal9 \
+    # Self-owned window: drop the inherited TERM9_OWNER so an ancestor
+    # window's close-child-windows cannot reach the plugin window. The
+    # plugin window's own pane stamps TERM9_OWNER=<this pid> instead.
+    env -u TERM9_OWNER \
+        TERMINAL9_WINDOW_PLUGIN=putty-terminal9 \
         TERMINAL9_PANE_PRIVATE="${TERMINAL9_PANE_PRIVATE:-}" \
         TERMINAL9_NATIVE_PLUGIN_DIR="$native_plugin_dir" \
         TERMINAL9_WINDOW_TARGET="$target" \
