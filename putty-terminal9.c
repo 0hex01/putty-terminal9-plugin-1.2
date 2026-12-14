@@ -1117,7 +1117,7 @@ static void spawn_control_shell(Inst *in, GtkWidget *vte)
         g_autofree gchar *base =
             self ? g_path_get_basename(self) : NULL;
         g_autofree gchar *repo_bin = g_build_filename(
-            g_get_home_dir(), "CascadeProjects", "terminal9-2.8.12",
+            g_get_home_dir(), "CascadeProjects", "terminal9-2.8.14",
             "terminal9", NULL);
         if (!hist_bin || !*hist_bin) {
             if (base && g_str_has_prefix(base, "terminal9"))
